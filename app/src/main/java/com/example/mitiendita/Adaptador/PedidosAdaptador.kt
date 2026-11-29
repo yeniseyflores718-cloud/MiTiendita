@@ -9,10 +9,12 @@ import com.example.mitiendita.R
 import com.example.mitiendita.modelo.Pedido
 
 class PedidosAdaptador(
-    private var listaPedidos: List<Pedido>
+    private var listaPedidos: List<Pedido>,
+    private val onPedidoClick: (Pedido) -> Unit
 ) : RecyclerView.Adapter<PedidosAdaptador.PedidoViewHolder>() {
 
     class PedidoViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+
         val txtNumeroPedido: TextView = itemView.findViewById(R.id.txtNumeroPedido)
         val txtEstadoPedido: TextView = itemView.findViewById(R.id.txtEstadoPedido)
         val txtClientePedido: TextView = itemView.findViewById(R.id.txtClientePedido)
@@ -34,8 +36,13 @@ class PedidosAdaptador(
         holder.txtEstadoPedido.text = pedido.estado.replaceFirstChar { it.uppercase() }
         holder.txtClientePedido.text = pedido.cliente
         holder.txtTotalPedido.text = "$${String.format("%.2f", pedido.total)}"
+
         holder.txtDetallesPedido.text =
             "${pedido.total_articulos} artículos · ${pedido.tipo_entrega} · ${pedido.fecha_pedido}"
+
+        holder.itemView.setOnClickListener {
+            onPedidoClick(pedido)
+        }
     }
 
     override fun getItemCount(): Int {

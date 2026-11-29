@@ -1,7 +1,9 @@
 package com.example.mitiendita.vista
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.EditText
+import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -19,6 +21,7 @@ import java.util.Collections.emptyList
 
 class inventario : AppCompatActivity() {
 
+    private lateinit var btnRegresar: TextView
     private lateinit var txtBuscar2: EditText
     private lateinit var btnTodos: MaterialButton
     private lateinit var btnStockBajo: MaterialButton
@@ -39,12 +42,19 @@ class inventario : AppCompatActivity() {
             insets
         }
 
+        btnRegresar = findViewById(R.id.btnRegresar)
         txtBuscar2 = findViewById(R.id.txtBuscar2)
         btnTodos = findViewById(R.id.btnTodos)
         btnStockBajo = findViewById(R.id.btnStockBajo)
         rvInventario = findViewById(R.id.rvInventario)
         fabAgregar = findViewById(R.id.fabAgregar)
         bottom_nav = findViewById(R.id.bottom_nav)
+
+        btnRegresar.setOnClickListener {
+            val intent = Intent(this, MenuEmpleado::class.java)
+            startActivity(intent)
+            finish()
+        }
 
         rvInventario.layoutManager = LinearLayoutManager(this)
 
@@ -75,7 +85,6 @@ class inventario : AppCompatActivity() {
             }
         })
 
-        bottom_nav = findViewById(R.id.bottom_nav)
         bottom_nav.selectedItemId = R.id.nav_inventario
 
         bottom_nav.setOnItemSelectedListener { item ->

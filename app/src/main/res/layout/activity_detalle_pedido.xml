@@ -2,6 +2,7 @@
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -9,23 +10,24 @@
 
     <LinearLayout
         android:id="@+id/encabezado"
-        android:layout_width="match_parent"
-        android:layout_height="62dp"
+        android:layout_width="406dp"
+        android:layout_height="103dp"
         android:background="#087F78"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:padding="12dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
         <TextView
             android:id="@+id/btnRegresar"
             android:layout_width="32dp"
             android:layout_height="32dp"
-            android:background="#086D67"
+            android:background="@drawable/atras_circulo"
             android:gravity="center"
-            android:text="‹"
             android:textColor="#FFFFFF"
-            android:textSize="25sp"/>
+            android:textSize="25sp" />
 
         <LinearLayout
             android:layout_width="wrap_content"
@@ -34,30 +36,35 @@
             android:paddingLeft="10dp">
 
             <TextView
+                android:id="@+id/txtNumeroPedido"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Pedido #0042"
                 android:textColor="#FFFFFF"
                 android:textSize="19sp"
-                android:textStyle="bold"/>
+                android:textStyle="bold" />
 
             <TextView
+                android:id="@+id/txtFechaPedido"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Hoy · 10:15"
                 android:textColor="#D9EDEA"
-                android:textSize="10sp"/>
+                android:textSize="10sp" />
 
         </LinearLayout>
 
     </LinearLayout>
 
     <ScrollView
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
+        android:id="@+id/scrollDetalle"
+        android:layout_width="413dp"
+        android:layout_height="494dp"
         android:padding="12dp"
-        app:layout_constraintTop_toBottomOf="@id/encabezado"
-        app:layout_constraintBottom_toTopOf="@id/acciones">
+        app:layout_constraintBottom_toTopOf="@id/acciones"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/encabezado">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -66,46 +73,134 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="165dp"
+                android:layout_height="197dp"
                 android:background="#FFFFFF"
                 android:orientation="vertical"
                 android:padding="12dp">
 
-                <TextView
+                <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="25dp"
-                    android:text="Cliente                                      Nuevo"
-                    android:textColor="#89949B"
-                    android:textSize="11sp"/>
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Cliente"
+                        android:textColor="#89949B"
+                        android:textSize="11sp" />
+
+                    <TextView
+                        android:id="@+id/txtEstadoPedido"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="#E1F3E9"
+                        android:padding="5dp"
+                        android:text="Pendiente"
+                        android:textColor="#087F78"
+                        android:textSize="11sp" />
+
+                </LinearLayout>
 
                 <TextView
+                    android:id="@+id/txtCliente"
                     android:layout_width="match_parent"
-                    android:layout_height="27dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    android:layout_marginBottom="8dp"
                     android:text="Cliente Ejemplo Uno"
                     android:textColor="#263238"
                     android:textSize="13sp"
-                    android:textStyle="bold"/>
+                    android:textStyle="bold" />
 
-                <TextView
+                <View
                     android:layout_width="match_parent"
-                    android:layout_height="28dp"
-                    android:text="Teléfono                              [TELÉFONO]"
-                    android:textColor="#263238"
-                    android:textSize="11sp"/>
+                    android:layout_height="1dp"
+                    android:background="#E5EAEA" />
 
-                <TextView
+                <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="28dp"
-                    android:text="Entrega                         Recoger en tienda"
-                    android:textColor="#263238"
-                    android:textSize="11sp"/>
+                    android:layout_height="38dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
 
-                <TextView
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Teléfono"
+                        android:textColor="#89949B"
+                        android:textSize="11sp" />
+
+                    <TextView
+                        android:id="@+id/txtTelefono"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="No disponible"
+                        android:textColor="#263238"
+                        android:textSize="11sp" />
+
+                </LinearLayout>
+
+                <View
                     android:layout_width="match_parent"
-                    android:layout_height="28dp"
-                    android:text="Pago                       Efectivo al recoger"
-                    android:textColor="#263238"
-                    android:textSize="11sp"/>
+                    android:layout_height="1dp"
+                    android:background="#E5EAEA" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="38dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Entrega"
+                        android:textColor="#89949B"
+                        android:textSize="11sp" />
+
+                    <TextView
+                        android:id="@+id/txtEntrega"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Recoger en tienda"
+                        android:textColor="#263238"
+                        android:textSize="11sp" />
+
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#E5EAEA" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="38dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Pago"
+                        android:textColor="#89949B"
+                        android:textSize="11sp" />
+
+                    <TextView
+                        android:id="@+id/txtPago"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="No especificado"
+                        android:textColor="#263238"
+                        android:textSize="11sp" />
+
+                </LinearLayout>
 
             </LinearLayout>
 
@@ -116,159 +211,13 @@
                 android:text="Productos pedidos"
                 android:textColor="#263238"
                 android:textSize="14sp"
-                android:textStyle="bold"/>
+                android:textStyle="bold" />
 
-            <LinearLayout
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvProductosPedido"
                 android:layout_width="match_parent"
-                android:layout_height="62dp"
-                android:layout_marginBottom="7dp"
-                android:background="#FFFFFF"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:padding="8dp">
-
-                <TextView
-                    android:layout_width="35dp"
-                    android:layout_height="38dp"
-                    android:background="#E1F3E9"
-                    android:gravity="center"
-                    android:text="1x"
-                    android:textColor="#087F78"
-                    android:textStyle="bold"/>
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical"
-                    android:paddingLeft="10dp">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Arroz 1 kg"
-                        android:textColor="#263238"
-                        android:textSize="13sp"/>
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="En existencia: 48"
-                        android:textColor="#89949B"
-                        android:textSize="10sp"/>
-
-                </LinearLayout>
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="$32.00"
-                    android:textColor="#087F78"
-                    android:textStyle="bold"
-                    android:textSize="13sp"/>
-
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="62dp"
-                android:layout_marginBottom="7dp"
-                android:background="#FFFFFF"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:padding="8dp">
-
-                <TextView
-                    android:layout_width="35dp"
-                    android:layout_height="38dp"
-                    android:background="#E1F3E9"
-                    android:gravity="center"
-                    android:text="1x"
-                    android:textColor="#087F78"
-                    android:textStyle="bold"/>
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical"
-                    android:paddingLeft="10dp">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Aceite vegetal 900 ml"
-                        android:textColor="#263238"
-                        android:textSize="13sp"/>
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="En existencia: 22"
-                        android:textColor="#89949B"
-                        android:textSize="10sp"/>
-
-                </LinearLayout>
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="$45.00"
-                    android:textColor="#087F78"
-                    android:textStyle="bold"
-                    android:textSize="13sp"/>
-
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="62dp"
-                android:background="#FFFFFF"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:padding="8dp">
-
-                <TextView
-                    android:layout_width="35dp"
-                    android:layout_height="38dp"
-                    android:background="#E1F3E9"
-                    android:gravity="center"
-                    android:text="2x"
-                    android:textColor="#087F78"
-                    android:textStyle="bold"/>
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical"
-                    android:paddingLeft="10dp">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Leche entera 1 L"
-                        android:textColor="#263238"
-                        android:textSize="13sp"/>
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="En existencia: 3"
-                        android:textColor="#89949B"
-                        android:textSize="10sp"/>
-
-                </LinearLayout>
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="$56.00"
-                    android:textColor="#087F78"
-                    android:textStyle="bold"
-                    android:textSize="13sp"/>
-
-            </LinearLayout>
+                android:layout_height="wrap_content"
+                android:nestedScrollingEnabled="false" />
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -284,15 +233,16 @@
                     android:text="Total"
                     android:textColor="#263238"
                     android:textSize="15sp"
-                    android:textStyle="bold"/>
+                    android:textStyle="bold" />
 
                 <TextView
+                    android:id="@+id/txtTotalPedido"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="$133.00"
                     android:textColor="#087F78"
                     android:textSize="15sp"
-                    android:textStyle="bold"/>
+                    android:textStyle="bold" />
 
             </LinearLayout>
 
@@ -302,14 +252,16 @@
 
     <LinearLayout
         android:id="@+id/acciones"
-        android:layout_width="match_parent"
-        android:layout_height="90dp"
+        android:layout_width="408dp"
+        android:layout_height="113dp"
         android:background="#FFFFFF"
         android:gravity="center"
         android:orientation="vertical"
         android:paddingLeft="12dp"
         android:paddingRight="12dp"
-        app:layout_constraintBottom_toBottomOf="parent">
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
 
         <Button
             android:id="@+id/btnMarcarListo"
@@ -329,7 +281,7 @@
             android:gravity="center"
             android:text="Cancelar pedido"
             android:textColor="#C62828"
-            android:textSize="12sp"/>
+            android:textSize="12sp" />
 
     </LinearLayout>
 
