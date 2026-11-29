@@ -1,5 +1,6 @@
 package com.example.mitiendita.vista
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.TextView
 import android.widget.Toast
@@ -9,6 +10,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import android.graphics.Color
 import com.example.mitiendita.Adaptador.PedidosAdaptador
 import com.example.mitiendita.R
 import com.example.mitiendita.modelo.Pedido
@@ -23,6 +25,8 @@ class PedidosPendientes : AppCompatActivity() {
     private lateinit var tvPendientes: TextView
     private lateinit var tvListos: TextView
     private lateinit var tvEntregados: TextView
+
+    private lateinit var btnCerrarSesion: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -39,27 +43,61 @@ class PedidosPendientes : AppCompatActivity() {
         tvPendientes = findViewById(R.id.tvPendientes)
         tvListos = findViewById(R.id.tvListos)
         tvEntregados = findViewById(R.id.tvEntregados)
+        btnCerrarSesion = findViewById(R.id.btnCerrarSesion)
+
+        btnCerrarSesion.setOnClickListener {
+            val intent = Intent(this, MenuEmpleado::class.java)
+            startActivity(intent)
+            finish()
+        }
 
         rvPedidos.layoutManager = LinearLayoutManager(this)
 
-        adaptador = PedidosAdaptador(emptyList())
+        adaptador = PedidosAdaptador(emptyList()) { pedido ->
+
+            val intent = Intent(this, DetallePedido::class.java)
+            intent.putExtra("id_pedido", pedido.id_pedido)
+            startActivity(intent)
+
+        }
+
         rvPedidos.adapter = adaptador
 
         presentador = clsPedidosPresentador(this)
 
         tvPendientes.setOnClickListener {
+            seleccionarPestana(tvPendientes)
             presentador.obtenerPedidos("pendiente")
         }
 
         tvListos.setOnClickListener {
+            seleccionarPestana(tvListos)
             presentador.obtenerPedidos("listo")
         }
 
         tvEntregados.setOnClickListener {
+            seleccionarPestana(tvEntregados)
             presentador.obtenerPedidos("entregado")
         }
 
         presentador.iniciar()
+    }
+
+    private fun seleccionarPestana(seleccionada: TextView) {
+
+        val pestanas = listOf(
+            tvPendientes,
+            tvListos,
+            tvEntregados
+        )
+
+        for (pestana in pestanas) {
+            pestana.setBackgroundColor(Color.WHITE)
+            pestana.setTextColor(Color.parseColor("#263238"))
+        }
+
+        seleccionada.setBackgroundColor(Color.parseColor("#DCEFFA"))
+        seleccionada.setTextColor(Color.parseColor("#1685E5"))
     }
 
     fun mostrarPedidos(lista: List<Pedido>) {

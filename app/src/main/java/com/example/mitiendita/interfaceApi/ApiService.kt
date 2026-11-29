@@ -8,6 +8,7 @@ import com.example.mitiendita.modelo.CarritoResponse
 import com.example.mitiendita.modelo.CategoriaResponse
 import com.example.mitiendita.modelo.CrearPedidoRequest
 import com.example.mitiendita.modelo.CrearPedidoResponse
+import com.example.mitiendita.modelo.DetallePedidoResponse
 import com.example.mitiendita.modelo.EstadoPedidoRequest
 import com.example.mitiendita.modelo.EstadoPedidoResponse
 import com.example.mitiendita.modelo.InicioAdminResponse
@@ -51,6 +52,11 @@ interface ApiService {
     suspend fun obtenerPedidos(
         @Query("estado") estado: String? = null
     ): Response<PedidosResponse>
+
+    @GET("pedidos.php")
+    suspend fun obtenerDetallePedido(
+        @Query("id_pedido") idPedido: Int
+    ): Response<DetallePedidoResponse>
 
     @GET("obtener_categorias.php")
     suspend fun obtenerCategorias(
@@ -104,5 +110,6 @@ interface ApiService {
 
     @POST("crear_pedido.php")
     suspend fun crearPedido(@Body request: CrearPedidoRequest): CrearPedidoResponse
-    //
+
+
 }

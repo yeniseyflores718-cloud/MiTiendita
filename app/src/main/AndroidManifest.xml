@@ -15,6 +15,7 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.MiTiendita">
+
         <activity
             android:name=".vista.MainActivity"
             android:exported="false"
