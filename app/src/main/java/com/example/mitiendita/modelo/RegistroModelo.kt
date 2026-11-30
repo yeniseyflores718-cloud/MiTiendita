@@ -1,5 +1,7 @@
 package com.example.mitiendita.modelo
 
+import com.example.mitiendita.utilidades.RetrofitCliente
+
 sealed class ResultadoRegistro {
     data class Exito(val mensaje: String) : ResultadoRegistro()
     data class Fallo(val mensaje: String) : ResultadoRegistro()

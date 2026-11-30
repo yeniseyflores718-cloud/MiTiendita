@@ -5,7 +5,6 @@ import android.os.Bundle
 import android.view.View
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
-import android.widget.Button
 import android.widget.EditText
 import android.widget.Spinner
 import android.widget.TextView
@@ -19,7 +18,6 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.mitiendita.Adaptador.ProductosAdaptador
 import com.example.mitiendita.R
 import com.example.mitiendita.modelo.Producto
-import com.example.mitiendita.modelo.RetrofitCliente
 import com.example.mitiendita.modelo.dataCategorias
 import com.example.mitiendita.presentador.clsBusquedaProductoPresentador
 import com.google.android.material.bottomnavigation.BottomNavigationView

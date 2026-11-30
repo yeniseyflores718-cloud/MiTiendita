@@ -13,7 +13,7 @@ import androidx.core.view.WindowInsetsCompat
 import com.bumptech.glide.Glide
 import com.example.mitiendita.R
 import com.example.mitiendita.modelo.Producto
-import com.example.mitiendita.modelo.RetrofitCliente.BASE_URL_IMG
+import com.example.mitiendita.utilidades.RetrofitCliente.BASE_URL_IMG
 import com.example.mitiendita.modelo.clsCarritoModelo
 import com.example.mitiendita.presentador.clsDetalleProductoPresentador
 import kotlinx.coroutines.CoroutineScope

@@ -1,6 +1,6 @@
 package com.example.mitiendita.modelo
 
-import com.example.mitiendita.modelo.RetrofitCliente
+import com.example.mitiendita.utilidades.RetrofitCliente
 
 class clsDetallePedidoModelo {
 

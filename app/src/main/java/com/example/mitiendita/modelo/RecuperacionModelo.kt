@@ -1,5 +1,6 @@
 package com.example.mitiendita.modelo
 
+import com.example.mitiendita.utilidades.RetrofitCliente
 import retrofit2.Response
 
 class RecuperacionModelo {

@@ -3,14 +3,13 @@ package com.example.mitiendita.Adaptador
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.example.mitiendita.R
 import com.example.mitiendita.modelo.Producto
-import com.example.mitiendita.modelo.RetrofitCliente.BASE_URL_IMG
+import com.example.mitiendita.utilidades.RetrofitCliente.BASE_URL_IMG
 
 class ProductosAdaptador(
     private var listaProductos: List<Producto>,

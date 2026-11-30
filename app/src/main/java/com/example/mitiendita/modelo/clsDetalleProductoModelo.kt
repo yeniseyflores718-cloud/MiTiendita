@@ -1,5 +1,7 @@
 package com.example.mitiendita.modelo
 
+import com.example.mitiendita.utilidades.RetrofitCliente
+
 class clsDetalleProductoModelo {
 
     private val api = RetrofitCliente.apiService
