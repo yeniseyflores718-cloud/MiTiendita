@@ -15,7 +15,6 @@ import com.example.mitiendita.R
 import com.example.mitiendita.modelo.dataProductoInventario
 import com.example.mitiendita.presentador.clsInventarioPresentador
 import com.google.android.material.button.MaterialButton
-import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 import java.util.Collections.emptyList
 
@@ -27,7 +26,6 @@ class inventario : AppCompatActivity() {
     private lateinit var btnStockBajo: MaterialButton
     private lateinit var rvInventario: RecyclerView
     private lateinit var fabAgregar: FloatingActionButton
-    private lateinit var bottom_nav: BottomNavigationView
     private lateinit var adaptador: InventarioAdaptador
     private lateinit var presentador: clsInventarioPresentador
 
@@ -48,10 +46,9 @@ class inventario : AppCompatActivity() {
         btnStockBajo = findViewById(R.id.btnStockBajo)
         rvInventario = findViewById(R.id.rvInventario)
         fabAgregar = findViewById(R.id.fabAgregar)
-        bottom_nav = findViewById(R.id.bottom_nav)
 
         btnRegresar.setOnClickListener {
-            val intent = Intent(this, MenuEmpleado::class.java)
+            val intent = Intent(this, administrador::class.java)
             startActivity(intent)
             finish()
         }
@@ -84,23 +81,6 @@ class inventario : AppCompatActivity() {
             override fun afterTextChanged(s: android.text.Editable?) {
             }
         })
-
-        bottom_nav.selectedItemId = R.id.nav_inventario
-
-        bottom_nav.setOnItemSelectedListener { item ->
-            when (item.itemId) {
-                R.id.nav_menu -> {
-                    finish()
-                    true
-                }
-
-                R.id.nav_inventario -> {
-                    true
-                }
-
-                else -> true
-            }
-        }
 
         presentador.iniciar()
     }

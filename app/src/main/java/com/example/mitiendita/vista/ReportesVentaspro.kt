@@ -30,6 +30,8 @@ class ReportesVentaspro : AppCompatActivity() {
     private lateinit var txtTotalProductosVendidos: TextView
     private lateinit var rvProductosMasVendidos: RecyclerView
 
+    private lateinit var txt_periodoo: TextView
+
     private lateinit var presentador: clsReportesPresentador
     private lateinit var adaptadorProductos_R: ProductosMasVendidosAdaptador
 
@@ -49,6 +51,7 @@ class ReportesVentaspro : AppCompatActivity() {
         txtTotalClientes = findViewById(R.id.txtTotalClientes)
         txtTotalProductosVendidos = findViewById(R.id.txtTotalProductosVendidos)
         rvProductosMasVendidos = findViewById(R.id.rvProductosMasVendidos)
+        txt_periodoo = findViewById(R.id.txt_periodoo)
 
         presentador = clsReportesPresentador(vista = this)
 
@@ -104,6 +107,7 @@ class ReportesVentaspro : AppCompatActivity() {
             btnFiltroMes.setBackgroundColor(Color.parseColor("#FFFFFF"))
             btnFiltroMes.setTextColor(Color.parseColor("#8A8A8A"))
             btnFiltroMes.strokeColor = ColorStateList.valueOf(Color.parseColor("#EAEAEA"))
+            txt_periodoo.text="Ventas de la semana"
         } else {
             btnFiltroMes.setBackgroundColor(Color.parseColor("#DCEEF9"))
             btnFiltroMes.setTextColor(Color.parseColor("#1677D2"))
@@ -112,6 +116,7 @@ class ReportesVentaspro : AppCompatActivity() {
             btnFiltroSemana.setBackgroundColor(Color.parseColor("#FFFFFF"))
             btnFiltroSemana.setTextColor(Color.parseColor("#8A8A8A"))
             btnFiltroSemana.strokeColor = ColorStateList.valueOf(Color.parseColor("#EAEAEA"))
+            txt_periodoo.text="Ventas del mes"
         }
     }
 
