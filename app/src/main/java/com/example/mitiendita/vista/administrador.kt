@@ -2,7 +2,6 @@ package com.example.mitiendita.vista
 
 import android.content.Intent
 import android.os.Bundle
-import android.view.MenuItem
 import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
@@ -15,7 +14,6 @@ import com.example.mitiendita.R
 import com.example.mitiendita.modelo.InicioAdminResponse
 import com.example.mitiendita.modelo.SesionLocal
 import com.example.mitiendita.presentador.clsInicioAdminPresentador
-import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.card.MaterialCardView
 
@@ -29,7 +27,6 @@ class administrador : AppCompatActivity() {
     private lateinit var tvStockBajo: TextView
     private lateinit var cardProductos: MaterialCardView
     private lateinit var cardReportes: MaterialCardView
-    private lateinit var bottom_nav: BottomNavigationView
 
     private lateinit var presentadorInicioAdmin: clsInicioAdminPresentador
 
@@ -48,7 +45,6 @@ class administrador : AppCompatActivity() {
         tvStockBajo = findViewById(R.id.tvStockBajo)
         cardProductos = findViewById(R.id.cardProductos)
         cardReportes = findViewById(R.id.cardReportes)
-        bottom_nav = findViewById(R.id.bottom_nav)
 
         val sesion = SesionLocal(this)
         presentadorInicioAdmin = clsInicioAdminPresentador(vista = this, sesion = sesion)
@@ -56,7 +52,6 @@ class administrador : AppCompatActivity() {
         cardProductos.setOnClickListener(this::ejecutarAbrirProductos)
         cardReportes.setOnClickListener(this::ejecutarAbrirReportes)
         btnSalir.setOnClickListener(this::ejecutarSalir)
-        bottom_nav.setOnItemSelectedListener(this::ejecutarNavegacionInferior)
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
@@ -65,7 +60,6 @@ class administrador : AppCompatActivity() {
         }
 
         ejecutarCargarDatosUsuario()
-        configurarBottomNav()
         presentadorInicioAdmin.cargarInicioAdmin(idUsuario)
     }
 
@@ -76,10 +70,6 @@ class administrador : AppCompatActivity() {
 
         tvNombreUsuario.text = nombreUsuario
         tvRol.text = rolUsuario.replaceFirstChar { it.uppercase() }
-    }
-
-    private fun configurarBottomNav() {
-        bottom_nav.selectedItemId = R.id.nav_menu
     }
 
     private fun ejecutarAbrirProductos(v: View) {
@@ -98,19 +88,6 @@ class administrador : AppCompatActivity() {
         presentadorInicioAdmin.cerrarSesion()
     }
 
-    private fun ejecutarNavegacionInferior(item: MenuItem): Boolean {
-        return when (item.itemId) {
-            R.id.nav_menu -> true
-            R.id.nav_inventario -> {
-                val intent = Intent(this, inventario::class.java)
-                intent.putExtra("id_usuario", idUsuario)
-                startActivity(intent)
-                true
-            }
-            else -> true
-        }
-    }
-
     fun mostrarInicioAdmin(respuesta: InicioAdminResponse) {
         val montoHoy = respuesta.ventas?.hoy?.monto ?: 0.0
         val pedidosPorAtender = respuesta.pedidos?.porAtender ?: 0
@@ -127,7 +104,7 @@ class administrador : AppCompatActivity() {
 
     fun irALogin() {
         startActivity(
-            Intent(this, inicio_de_sesion::class.java).apply {
+            Intent(this, Busqueda_de_producto::class.java).apply {
                 flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
             }
         )
