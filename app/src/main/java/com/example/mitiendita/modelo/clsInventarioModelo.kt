@@ -1,5 +1,5 @@
 import com.example.mitiendita.modelo.InventarioResponse
-import com.example.mitiendita.modelo.RetrofitCliente
+import com.example.mitiendita.utilidades.RetrofitCliente
 
 class clsInventarioModelo {
 

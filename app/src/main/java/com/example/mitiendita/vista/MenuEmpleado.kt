@@ -6,11 +6,8 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowCompat.enableEdgeToEdge
-import androidx.core.view.WindowInsetsCompat
 import com.example.mitiendita.R
-import com.example.mitiendita.modelo.RetrofitCliente
+import com.example.mitiendita.utilidades.RetrofitCliente
 
 class MenuEmpleado : AppCompatActivity() {
 

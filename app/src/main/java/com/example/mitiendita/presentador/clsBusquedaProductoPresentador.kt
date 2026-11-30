@@ -2,7 +2,7 @@ package com.example.mitiendita.presentador
 
 import androidx.lifecycle.lifecycleScope
 import com.example.mitiendita.modelo.Producto
-import com.example.mitiendita.modelo.RetrofitCliente
+import com.example.mitiendita.utilidades.RetrofitCliente
 import com.example.mitiendita.modelo.clsBusquedaProductoModelo
 import com.example.mitiendita.modelo.dataCategorias
 import com.example.mitiendita.vista.Busqueda_de_producto

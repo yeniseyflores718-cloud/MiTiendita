@@ -1,14 +1,12 @@
-package com.example.mitiendita.modelo
+package com.example.mitiendita.utilidades
 
 import com.example.mitiendita.interfaceApi.ApiService
+import com.example.mitiendita.modelo.TokenManager
 import kotlinx.serialization.json.Json
-import retrofit2.Retrofit
-import retrofit2.converter.kotlinx.serialization.asConverterFactory
-import kotlin.getValue
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
-import kotlin.jvm.java
-
+import retrofit2.Retrofit
+import retrofit2.converter.kotlinx.serialization.asConverterFactory
 
 object RetrofitCliente {
     lateinit var tokenManager: TokenManager
@@ -16,9 +14,9 @@ object RetrofitCliente {
     const val BASE_URL_IMG = "https://yenisey.4buthh.com/miTiendita/raiz/"
 
     private val jsonConfig= Json {
-        ignoreUnknownKeys=true
-        coerceInputValues=true
-        isLenient=true
+        ignoreUnknownKeys = true
+        coerceInputValues = true
+        isLenient = true
     }
     private val client by lazy {
         OkHttpClient.Builder()

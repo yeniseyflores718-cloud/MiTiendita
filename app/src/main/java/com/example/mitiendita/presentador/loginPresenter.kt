@@ -1,19 +1,15 @@
 package com.example.mitiendita.presentador
 
-import com.example.mitiendita.interfaceApi.ApiService
-import com.example.mitiendita.modelo.LoginRequest
 import com.example.mitiendita.modelo.LoginResponse
-import com.example.mitiendita.modelo.RetrofitCliente
+import com.example.mitiendita.utilidades.RetrofitCliente
 import com.example.mitiendita.modelo.clsLoginModelo
 import com.example.mitiendita.vista.inicio_de_sesion
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 import retrofit2.HttpException
-import retrofit2.Response
 
 class loginPresenter(private val view: inicio_de_sesion) {
     private val modelo = clsLoginModelo()
