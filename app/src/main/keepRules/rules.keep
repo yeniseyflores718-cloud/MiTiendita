@@ -10,3 +10,17 @@
 #-keepclassmembers class fqcn.of.javascript.interface.for.webview {
 #   public *;
 #}
+
+# Anotaciones y tipos genéricos (Retrofit y Gson)
+-keepattributes Signature, *Annotation*
+
+# Clases modelo que reciben y envían el JSON de la API
+-keep class com.example.mitiendita.modelo.** { *; }
+
+# Gson: conservar la información de tipos genéricos
+-keep,allowobfuscation,allowshrinking class com.google.gson.reflect.TypeToken
+-keep,allowobfuscation,allowshrinking class * extends com.google.gson.reflect.TypeToken
+
+# Líneas legibles en los errores
+-keepattributes SourceFile,LineNumberTable
+-renamesourcefileattribute SourceFile
