@@ -25,6 +25,8 @@ class TokenManager(context: Context) {
     fun obtenerNombre(): String = prefs.getString("nombre", "") ?: ""
     fun obtenerRol(): String = prefs.getString("rol", "") ?: ""
 
+    fun obtenerIdUsuario(): Int = prefs.getInt("id_usuario", -1)
+
     fun cerrarSesion() {
         prefs.edit().clear().apply()
     }

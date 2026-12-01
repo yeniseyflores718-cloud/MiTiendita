@@ -13,8 +13,8 @@ android {
         applicationId = "com.example.mitiendita"
         minSdk = 29
         targetSdk = 37
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 3
+        versionName = "1.2"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -63,4 +63,5 @@ dependencies {
 
     //dependecia pa la animacion en la ultima pantalla
     implementation("com.airbnb.android:lottie:6.6.0")
+
 }

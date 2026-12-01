@@ -13,16 +13,16 @@ import androidx.core.view.WindowInsetsCompat
 import com.bumptech.glide.Glide
 import com.example.mitiendita.R
 import com.example.mitiendita.modelo.Producto
-import com.example.mitiendita.utilidades.RetrofitCliente.BASE_URL_IMG
 import com.example.mitiendita.modelo.clsCarritoModelo
 import com.example.mitiendita.presentador.clsDetalleProductoPresentador
+import com.example.mitiendita.utilidades.RetrofitCliente
+import com.example.mitiendita.utilidades.RetrofitCliente.BASE_URL_IMG
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 class DescripcionDeProducto : AppCompatActivity() {
-    //
 
     private lateinit var presentador: clsDetalleProductoPresentador
     private val modeloCarrito = clsCarritoModelo()
@@ -36,7 +36,7 @@ class DescripcionDeProducto : AppCompatActivity() {
     private lateinit var btnAgregarCarrito: Button
 
     private var idProducto: Int = 0
-    private var idUsuario: Int = 1
+    private var idUsuario: Int = -1
     private var stockActual: Int = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -60,10 +60,18 @@ class DescripcionDeProducto : AppCompatActivity() {
 
         presentador = clsDetalleProductoPresentador(this)
 
-        idProducto = intent.getIntExtra("idProducto", 0)
-        idUsuario = intent.getIntExtra("id_usuario", intent.getIntExtra("idUsuario", 1))
+        val idDesdeSesion = RetrofitCliente.tokenManager.obtenerIdUsuario()
+        val idDesdeIntent = intent.getIntExtra("id_usuario", intent.getIntExtra("idUsuario", -1))
 
-        if (idProducto != 0) {
+        idUsuario = when {
+            idDesdeSesion > 0 -> idDesdeSesion
+            idDesdeIntent > 0 -> idDesdeIntent
+            else -> -1
+        }
+
+        idProducto = intent.getIntExtra("idProducto", 0)
+
+        if (idProducto > 0) {
             presentador.obtenerProducto(idProducto)
         } else {
             mostrarError("No se recibió el ID del producto")
@@ -111,6 +119,10 @@ class DescripcionDeProducto : AppCompatActivity() {
     }
 
     private fun validarDatosCarrito(): Boolean {
+        if (idUsuario <= 0) {
+            mostrarError("Sesión no válida. Inicia sesión nuevamente")
+            return false
+        }
         if (idProducto <= 0) {
             mostrarError("Producto no válido")
             return false
