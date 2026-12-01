@@ -50,12 +50,14 @@ interface ApiService {
 
     @GET("pedidos.php")
     suspend fun obtenerPedidos(
+        @Query("id_usuario") idUsuario: Int? = null,
         @Query("estado") estado: String? = null
     ): Response<PedidosResponse>
 
     @GET("pedidos.php")
     suspend fun obtenerDetallePedido(
-        @Query("id_pedido") idPedido: Int
+        @Query("id_pedido") idPedido: Int,
+        @Query("id_usuario") idUsuario: Int? = null
     ): Response<DetallePedidoResponse>
 
     @GET("obtener_categorias.php")

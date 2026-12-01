@@ -7,7 +7,7 @@ class clsPedidosModelo {
     private val api = RetrofitCliente.apiService
 
     suspend fun obtenerPedidos(estado: String?): PedidosResponse {
-        val respuesta = api.obtenerPedidos(estado)
+        val respuesta = api.obtenerPedidos(estado = estado)
 
         if (respuesta.isSuccessful) {
             return respuesta.body()!!
