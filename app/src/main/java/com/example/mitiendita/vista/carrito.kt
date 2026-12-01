@@ -17,6 +17,7 @@ import com.example.mitiendita.Adaptador.CarritoAdaptador
 import com.example.mitiendita.R
 import com.example.mitiendita.modelo.CarritoResponse
 import com.example.mitiendita.presentador.clsCarritoPresentador
+import com.example.mitiendita.utilidades.RetrofitCliente
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.button.MaterialButton
 
@@ -33,7 +34,7 @@ class carrito : AppCompatActivity() {
     private lateinit var presentador: clsCarritoPresentador
     private lateinit var adaptadorCarrito: CarritoAdaptador
 
-    private var idUsuario: Int = 1
+    private var idUsuario: Int = -1
     private var totalActual: Double = 0.0
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -67,10 +68,24 @@ class carrito : AppCompatActivity() {
     }
 
     private fun ejecutarCargarCarrito() {
-        idUsuario = intent.getIntExtra("id_usuario", intent.getIntExtra("idUsuario", 1))
+        val idDesdeSesion = RetrofitCliente.tokenManager.obtenerIdUsuario()
+        val idDesdeIntent = intent.getIntExtra("id_usuario", intent.getIntExtra("idUsuario", -1))
+
+        idUsuario = when {
+            idDesdeSesion > 0 -> idDesdeSesion
+            idDesdeIntent > 0 -> idDesdeIntent
+            else -> -1
+        }
+
+        if (idUsuario <= 0) {
+            mostrarMensajeError("Inicia sesión para ver tu carrito")
+            startActivity(Intent(this, inicio_de_sesion::class.java))
+            finish()
+            return
+        }
+
         presentador.cargarCarrito(idUsuario)
     }
-
     private fun configurarRecycler() {
         rvCarrito.layoutManager = LinearLayoutManager(this)
         adaptadorCarrito = CarritoAdaptador(this, emptyList()) { item, nuevaCantidad ->
@@ -88,7 +103,8 @@ class carrito : AppCompatActivity() {
     }
 
     private fun ejecutarAtras(v: View) {
-        finish()
+        val intent = Intent(this, Busqueda_de_producto::class.java)
+        startActivity(intent)
     }
 
     private fun ejecutarContinuar(v: View) {
@@ -129,6 +145,7 @@ class carrito : AppCompatActivity() {
         tvSubtotal.text = textoMonto
         tvTotal.text = textoMonto
         btnContinuar.isEnabled = lista.isNotEmpty()
+
     }
 
     fun mostrarMensajeError(error: String) {

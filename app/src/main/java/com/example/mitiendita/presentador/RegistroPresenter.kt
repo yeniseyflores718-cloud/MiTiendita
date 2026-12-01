@@ -30,8 +30,8 @@ class RegistroPresenter(
         val tel = telefono.trim()
         var valido = true
 
-        if (nom.length < 2 || nom.length > 100) {
-            vista?.errorNombre("El nombre debe tener de 2 a 100 caracteres")
+        if (nom.length < 2 || nom.length > 50) {
+            vista?.errorNombre("El nombre debe tener de 2 a 50 caracteres")
             valido = false
         }
         if (!Patterns.EMAIL_ADDRESS.matcher(mail).matches() || mail.length > 100) {
