@@ -1,5 +1,6 @@
 package com.example.mitiendita.vista
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
@@ -33,6 +34,7 @@ class DescripcionDeProducto : AppCompatActivity() {
     private lateinit var textView14: TextView
     private lateinit var txtPrecioProducto: TextView
     private lateinit var btnAtras: com.google.android.material.card.MaterialCardView
+    private lateinit var btnVerCarrito: Button
     private lateinit var btnAgregarCarrito: Button
 
     private var idProducto: Int = 0
@@ -56,6 +58,7 @@ class DescripcionDeProducto : AppCompatActivity() {
         textView14 = findViewById(R.id.textView14)
         txtPrecioProducto = findViewById(R.id.txtPrecioProducto)
         btnAtras = findViewById(R.id.btnAtras)
+        btnVerCarrito = findViewById(R.id.btnVerCarrito)
         btnAgregarCarrito = findViewById(R.id.btnAgregarCarrito)
 
         presentador = clsDetalleProductoPresentador(this)
@@ -81,6 +84,7 @@ class DescripcionDeProducto : AppCompatActivity() {
             finish()
         }
 
+        btnVerCarrito.setOnClickListener(this::ejecutarVerCarrito)
         btnAgregarCarrito.setOnClickListener(this::ejecutarAgregarCarrito)
     }
 
@@ -110,6 +114,20 @@ class DescripcionDeProducto : AppCompatActivity() {
 
     fun mostrarError(mensaje: String) {
         Toast.makeText(this, mensaje, Toast.LENGTH_LONG).show()
+    }
+
+    fun ejecutarVerCarrito(v: View) {
+        if (idUsuario <= 0) {
+            mostrarError("Sesión no válida. Inicia sesión nuevamente")
+            startActivity(Intent(this, inicio_de_sesion::class.java))
+            return
+        }
+
+        // Cambia "Carrito::class.java" si tu Activity del carrito tiene otro nombre (ej. VerCarrito::class.java)
+        val intent = Intent(this, carrito::class.java)
+        intent.putExtra("id_usuario", idUsuario)
+        intent.putExtra("idUsuario", idUsuario)
+        startActivity(intent)
     }
 
     fun ejecutarAgregarCarrito(v: View) {
