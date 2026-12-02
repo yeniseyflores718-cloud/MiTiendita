@@ -20,7 +20,6 @@ class TokenManager(context: Context) {
 
     fun obtenerToken(): String? = prefs.getString("token", null)   // null = no hay sesión
 
-    fun obtenerIdUsuario(): Int = prefs.getInt("id_usuario", 0)
 
     fun obtenerNombre(): String = prefs.getString("nombre", "") ?: ""
     fun obtenerRol(): String = prefs.getString("rol", "") ?: ""
