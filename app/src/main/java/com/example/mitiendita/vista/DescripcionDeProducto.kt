@@ -4,20 +4,22 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
-import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import com.bumptech.glide.Glide
+import androidx.viewpager2.widget.ViewPager2
+import com.example.mitiendita.Adaptador.CarruselAdapter
 import com.example.mitiendita.R
 import com.example.mitiendita.modelo.Producto
 import com.example.mitiendita.modelo.clsCarritoModelo
 import com.example.mitiendita.presentador.clsDetalleProductoPresentador
 import com.example.mitiendita.utilidades.RetrofitCliente
 import com.example.mitiendita.utilidades.RetrofitCliente.BASE_URL_IMG
+import com.google.android.material.tabs.TabLayout
+import com.google.android.material.tabs.TabLayoutMediator
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -28,13 +30,13 @@ class DescripcionDeProducto : AppCompatActivity() {
     private lateinit var presentador: clsDetalleProductoPresentador
     private val modeloCarrito = clsCarritoModelo()
 
-    private lateinit var imageView3: ImageView
+    private lateinit var vpImagenes: ViewPager2
+    private lateinit var tabPuntos: TabLayout
     private lateinit var textView12: TextView
     private lateinit var txtViewEstado: TextView
     private lateinit var textView14: TextView
     private lateinit var txtPrecioProducto: TextView
     private lateinit var btnAtras: com.google.android.material.card.MaterialCardView
-    private lateinit var btnVerCarrito: Button
     private lateinit var btnAgregarCarrito: Button
 
     private var idProducto: Int = 0
@@ -52,101 +54,75 @@ class DescripcionDeProducto : AppCompatActivity() {
             insets
         }
 
-        imageView3 = findViewById(R.id.imageView3)
+        vpImagenes = findViewById(R.id.vpImagenes)
+        tabPuntos = findViewById(R.id.tabPuntos)
         textView12 = findViewById(R.id.textView12)
         txtViewEstado = findViewById(R.id.txtViewEstado)
         textView14 = findViewById(R.id.textView14)
         txtPrecioProducto = findViewById(R.id.txtPrecioProducto)
         btnAtras = findViewById(R.id.btnAtras)
-        btnVerCarrito = findViewById(R.id.btnVerCarrito)
         btnAgregarCarrito = findViewById(R.id.btnAgregarCarrito)
 
         presentador = clsDetalleProductoPresentador(this)
 
-        val idDesdeSesion = RetrofitCliente.tokenManager.obtenerIdUsuario()
-        val idDesdeIntent = intent.getIntExtra("id_usuario", intent.getIntExtra("idUsuario", -1))
-
-        idUsuario = when {
-            idDesdeSesion > 0 -> idDesdeSesion
-            idDesdeIntent > 0 -> idDesdeIntent
-            else -> -1
-        }
-
         idProducto = intent.getIntExtra("idProducto", 0)
 
-        if (idProducto > 0) {
+        if (idProducto != 0) {
             presentador.obtenerProducto(idProducto)
         } else {
             mostrarError("No se recibió el ID del producto")
         }
 
-        btnAtras.setOnClickListener {
-            finish()
-        }
-
-        btnVerCarrito.setOnClickListener(this::ejecutarVerCarrito)
+        btnAtras.setOnClickListener { finish() }
         btnAgregarCarrito.setOnClickListener(this::ejecutarAgregarCarrito)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        idUsuario = RetrofitCliente.tokenManager.obtenerIdUsuario()
     }
 
     fun mostrarProducto(producto: Producto) {
         stockActual = producto.stockAct
         textView12.text = producto.nombreProducto
         txtPrecioProducto.text = "$" + producto.precioV
+        txtViewEstado.text = if (producto.stockAct > 0) "En existencia" else "Agotado"
+        textView14.text = producto.descripcion.ifEmpty { "Sin descripción disponible" }
 
-        if (producto.stockAct > 0) {
-            txtViewEstado.text = "En existencia"
-        } else {
-            txtViewEstado.text = "Agotado"
+        var rutas = producto.imagenes.map { it.ruta }
+        if (rutas.isEmpty()) {
+            rutas = listOf(producto.imagen ?: "")
         }
+        mostrarCarrusel(rutas)
+    }
 
-        textView14.text = producto.descripcion.ifEmpty {
-            "Sin descripción disponible"
-        }
-
-        val rutaImagen = producto.imagen ?: producto.imagenes.firstOrNull()?.ruta
-
-        Glide.with(this)
-            .load(rutaImagen?.let { BASE_URL_IMG + it })
-            .placeholder(R.drawable.catalogo)
-            .error(R.drawable.catalogo)
-            .into(imageView3)
+    private fun mostrarCarrusel(rutas: List<String>) {
+        vpImagenes.adapter = CarruselAdapter(rutas.map { BASE_URL_IMG + it })
+        TabLayoutMediator(tabPuntos, vpImagenes) { _, _ -> }.attach()
+        tabPuntos.visibility = if (rutas.size > 1) View.VISIBLE else View.GONE
     }
 
     fun mostrarError(mensaje: String) {
         Toast.makeText(this, mensaje, Toast.LENGTH_LONG).show()
     }
 
-    fun ejecutarVerCarrito(v: View) {
-        if (idUsuario <= 0) {
-            mostrarError("Sesión no válida. Inicia sesión nuevamente")
-            startActivity(Intent(this, inicio_de_sesion::class.java))
-            return
-        }
-
-        // Cambia "Carrito::class.java" si tu Activity del carrito tiene otro nombre (ej. VerCarrito::class.java)
-        val intent = Intent(this, carrito::class.java)
-        intent.putExtra("id_usuario", idUsuario)
-        intent.putExtra("idUsuario", idUsuario)
-        startActivity(intent)
-    }
-
     fun ejecutarAgregarCarrito(v: View) {
         if (!validarDatosCarrito()) return
-
         guardarProductoEnCarrito()
     }
 
     private fun validarDatosCarrito(): Boolean {
-        if (idUsuario <= 0) {
-            mostrarError("Sesión no válida. Inicia sesión nuevamente")
-            return false
-        }
         if (idProducto <= 0) {
             mostrarError("Producto no válido")
             return false
         }
         if (stockActual <= 0) {
             mostrarError("Producto agotado")
+            return false
+        }
+        if (idUsuario <= 0) {
+            mostrarError("Inicia sesión para agregar al carrito")
+            startActivity(Intent(this, inicio_de_sesion::class.java))
             return false
         }
         return true
@@ -158,7 +134,6 @@ class DescripcionDeProducto : AppCompatActivity() {
                 val respuesta = withContext(Dispatchers.IO) {
                     modeloCarrito.agregarProducto(idUsuario, idProducto, 1)
                 }
-
                 if (respuesta.exito) {
                     Toast.makeText(
                         this@DescripcionDeProducto,

@@ -64,4 +64,6 @@ dependencies {
     //dependecia pa la animacion en la ultima pantalla
     implementation("com.airbnb.android:lottie:6.6.0")
 
+    implementation("androidx.viewpager2:viewpager2:1.1.0")
+
 }

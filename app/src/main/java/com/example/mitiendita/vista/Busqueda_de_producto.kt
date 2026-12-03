@@ -140,13 +140,11 @@ class Busqueda_de_producto : AppCompatActivity() {
 
         val adaptadorSpinner = ArrayAdapter(
             this,
-            android.R.layout.simple_spinner_item,
+            R.layout.item_spinner,
             nombresCategorias
         )
 
-        adaptadorSpinner.setDropDownViewResource(
-            android.R.layout.simple_spinner_dropdown_item
-        )
+        adaptadorSpinner.setDropDownViewResource(R.layout.item_spinner)
 
         cargandoSpinner = true
         spinnerCategorias.adapter = adaptadorSpinner
