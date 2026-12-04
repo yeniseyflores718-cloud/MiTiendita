@@ -1,5 +1,7 @@
 package com.example.mitiendita.presentador
 
+import com.example.mitiendita.modelo.DetallePedidoData
+import com.example.mitiendita.modelo.Pedido
 import com.example.mitiendita.modelo.clsMisPedidosModelo
 import com.example.mitiendita.vista.VistaMisPedidos
 import kotlinx.coroutines.CoroutineScope
@@ -12,6 +14,8 @@ class clsMisPedidosPresentador(
 ) {
 
     private val modelo = clsMisPedidosModelo()
+    private var todosLosPedidos: List<Pair<Pedido, DetallePedidoData?>> = emptyList()
+    private var filtroActual: String = "PENDIENTE"
 
     fun cargarPedidos(idUsuario: Int) {
 
@@ -41,7 +45,8 @@ class clsMisPedidosPresentador(
                         }
                     }
 
-                    vista.mostrarPedidos(pedidosConDetalle)
+                    todosLosPedidos = pedidosConDetalle
+                    aplicarFiltroInterno()
 
                 } else {
                     vista.mostrarError("No se pudieron cargar los pedidos")
@@ -54,5 +59,24 @@ class clsMisPedidosPresentador(
                 )
             }
         }
+    }
+
+    fun filtrarPedidos(estadoFiltro: String) {
+        filtroActual = estadoFiltro.trim().uppercase()
+        aplicarFiltroInterno()
+    }
+
+    private fun aplicarFiltroInterno() {
+        val filtrados = todosLosPedidos.filter { (pedido, _) ->
+            val estadoPedido = pedido.estado.trim().uppercase()
+            when (filtroActual) {
+                "PENDIENTE" -> estadoPedido.contains("PENDIENT")
+                "LISTO" -> estadoPedido.contains("LISTO")
+                "ENTREGADO" -> estadoPedido.contains("ENTREGAD")
+                else -> true
+            }
+        }
+
+        vista.mostrarPedidos(filtrados)
     }
 }

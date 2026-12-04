@@ -15,7 +15,7 @@ class TokenManager(context: Context) {
             .putString("correo", usuario.correo)
             .putString("telefono", usuario.telefono)
             .putString("rol", usuario.rol)
-            .apply()
+            .commit()
     }
 
     fun obtenerToken(): String? = prefs.getString("token", null)   // null = no hay sesión

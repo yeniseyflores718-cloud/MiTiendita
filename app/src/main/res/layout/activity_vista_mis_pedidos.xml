@@ -27,6 +27,83 @@
 
     </LinearLayout>
 
+    <LinearLayout
+        android:id="@+id/layoutFiltros"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingHorizontal="14dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="4dp"
+        app:layout_constraintTop_toBottomOf="@id/encabezado"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnPendientes"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="8dp"
+            android:text="Pendientes"
+            android:textAllCaps="false"
+            android:textColor="#1976D2"
+            android:textStyle="bold"
+            app:backgroundTint="#E3F2FD"
+            app:cornerRadius="20dp"
+            app:elevation="0dp"
+            app:rippleColor="#BBDEFB"/>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnListos"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="8dp"
+            android:text="Listos"
+            android:textAllCaps="false"
+            android:textColor="#333333"
+            android:textStyle="bold"
+            app:backgroundTint="#FFFFFF"
+            app:cornerRadius="20dp"
+            app:elevation="0dp"
+            app:rippleColor="#E0E0E0"
+            app:strokeColor="#E0E0E0"
+            app:strokeWidth="1dp"/>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnEntregados"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="8dp"
+            android:text="Entregados"
+            android:textAllCaps="false"
+            android:textColor="#333333"
+            android:textStyle="bold"
+            app:backgroundTint="#FFFFFF"
+            app:cornerRadius="20dp"
+            app:elevation="0dp"
+            app:rippleColor="#E0E0E0"
+            app:strokeColor="#E0E0E0"
+            app:strokeWidth="1dp"/>
+
+    </LinearLayout>
+
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvPedidos"
         android:layout_width="0dp"
@@ -34,7 +111,7 @@
         android:clipToPadding="false"
         android:padding="10dp"
         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-        app:layout_constraintTop_toBottomOf="@id/encabezado"
+        app:layout_constraintTop_toBottomOf="@id/layoutFiltros"
         app:layout_constraintBottom_toTopOf="@+id/bottomNavCliente"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"

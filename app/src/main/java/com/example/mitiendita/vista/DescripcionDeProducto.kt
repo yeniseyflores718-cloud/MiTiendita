@@ -18,6 +18,7 @@ import com.example.mitiendita.modelo.clsCarritoModelo
 import com.example.mitiendita.presentador.clsDetalleProductoPresentador
 import com.example.mitiendita.utilidades.RetrofitCliente
 import com.example.mitiendita.utilidades.RetrofitCliente.BASE_URL_IMG
+import com.google.android.material.button.MaterialButton
 import com.google.android.material.tabs.TabLayout
 import com.google.android.material.tabs.TabLayoutMediator
 import kotlinx.coroutines.CoroutineScope
@@ -37,6 +38,7 @@ class DescripcionDeProducto : AppCompatActivity() {
     private lateinit var textView14: TextView
     private lateinit var txtPrecioProducto: TextView
     private lateinit var btnAtras: com.google.android.material.card.MaterialCardView
+    private lateinit var btnVerCarrito: MaterialButton
     private lateinit var btnAgregarCarrito: Button
 
     private var idProducto: Int = 0
@@ -61,6 +63,7 @@ class DescripcionDeProducto : AppCompatActivity() {
         textView14 = findViewById(R.id.textView14)
         txtPrecioProducto = findViewById(R.id.txtPrecioProducto)
         btnAtras = findViewById(R.id.btnAtras)
+        btnVerCarrito = findViewById(R.id.btnVerCarrito)
         btnAgregarCarrito = findViewById(R.id.btnAgregarCarrito)
 
         presentador = clsDetalleProductoPresentador(this)
@@ -74,6 +77,9 @@ class DescripcionDeProducto : AppCompatActivity() {
         }
 
         btnAtras.setOnClickListener { finish() }
+        btnVerCarrito.setOnClickListener {
+            startActivity(Intent(this, carrito::class.java))
+        }
         btnAgregarCarrito.setOnClickListener(this::ejecutarAgregarCarrito)
     }
 

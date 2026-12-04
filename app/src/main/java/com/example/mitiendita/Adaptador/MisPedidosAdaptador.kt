@@ -1,5 +1,8 @@
 package com.example.mitiendita.Adaptador
 
+import android.graphics.Color
+import android.graphics.Typeface
+import android.graphics.drawable.GradientDrawable
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -34,9 +37,7 @@ class MisPedidosAdaptador(
 
         holder.tvNumero.text = "Pedido #${pedido.id_pedido.toString().padStart(4, '0')}"
 
-        holder.tvEstado.text = pedido.estado.replaceFirstChar {
-            it.uppercase()
-        }
+        pintarEstado(holder.tvEstado, pedido.estado)
 
         holder.tvFecha.text = pedido.fecha_pedido
 
@@ -57,6 +58,42 @@ class MisPedidosAdaptador(
         holder.tvDescripcion.text = descripcion
             ?.takeIf { it.isNotBlank() }
             ?: "${pedido.total_articulos} artículos"
+    }
+
+    private fun pintarEstado(tvEstado: TextView, estadoRaw: String) {
+        val textoFormateado = estadoRaw.trim().replaceFirstChar {
+            if (it.isLowerCase()) it.titlecase(Locale.getDefault()) else it.toString()
+        }
+        val estadoUpper = estadoRaw.trim().uppercase(Locale.getDefault())
+
+        tvEstado.text = textoFormateado
+        tvEstado.setTypeface(tvEstado.typeface, Typeface.BOLD)
+
+        val (colorTexto, colorFondo) = when {
+            estadoUpper.contains("PENDIENT") -> {
+                Color.parseColor("#1565C0") to Color.parseColor("#DBEAFE") // Azul
+            }
+            estadoUpper.contains("LISTO") -> {
+                Color.parseColor("#1B5E20") to Color.parseColor("#DCFCE7") // Verde
+            }
+            estadoUpper.contains("ENTREGAD") -> {
+                Color.parseColor("#374151") to Color.parseColor("#E5E7EB") // Gris fuerte
+            }
+            else -> {
+                Color.parseColor("#1F2937") to Color.parseColor("#F3F4F6")
+            }
+        }
+
+        val padH = (10 * tvEstado.resources.displayMetrics.density).toInt()
+        val padV = (4 * tvEstado.resources.displayMetrics.density).toInt()
+        tvEstado.setPadding(padH, padV, padH, padV)
+
+        tvEstado.setTextColor(colorTexto)
+        tvEstado.background = GradientDrawable().apply {
+            shape = GradientDrawable.RECTANGLE
+            cornerRadius = 12f * tvEstado.resources.displayMetrics.density
+            setColor(colorFondo)
+        }
     }
 
     override fun getItemCount(): Int = listaPedidos.size
