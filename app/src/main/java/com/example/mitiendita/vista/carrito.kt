@@ -62,9 +62,13 @@ class carrito : AppCompatActivity() {
             insets
         }
 
-        ejecutarCargarCarrito()
-        configurarRecycler()
+        configurarRecycler() // Se inicializa antes de cargar el carrito para que adaptadorCarrito ya exista si responde rápido
         configurarBottomNav()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        ejecutarCargarCarrito() // Se ejecuta al entrar y al volver de inicio_de_sesion
     }
 
     private fun ejecutarCargarCarrito() {
@@ -80,12 +84,12 @@ class carrito : AppCompatActivity() {
         if (idUsuario <= 0) {
             mostrarMensajeError("Inicia sesión para ver tu carrito")
             startActivity(Intent(this, inicio_de_sesion::class.java))
-            finish()
             return
         }
 
         presentador.cargarCarrito(idUsuario)
     }
+
     private fun configurarRecycler() {
         rvCarrito.layoutManager = LinearLayoutManager(this)
         adaptadorCarrito = CarritoAdaptador(this, emptyList()) { item, nuevaCantidad ->
@@ -122,10 +126,19 @@ class carrito : AppCompatActivity() {
 
     private fun ejecutarNavegacionInferior(item: MenuItem): Boolean {
         return when (item.itemId) {
-            R.id.nav_catalogo -> { abrir(Busqueda_de_producto::class.java); true }
+            R.id.nav_catalogo -> {
+                abrir(Busqueda_de_producto::class.java); true
+            }
+
             R.id.nav_carrito -> true
-            R.id.nav_pedidos -> { abrir(VistaMisPedidos::class.java); true }
-            R.id.nav_cuenta -> { abrir(CuentaCliente::class.java); true }
+            R.id.nav_pedidos -> {
+                abrir(VistaMisPedidos::class.java); true
+            }
+
+            R.id.nav_cuenta -> {
+                abrir(CuentaCliente::class.java); true
+            }
+
             else -> false
         }
     }
@@ -145,7 +158,6 @@ class carrito : AppCompatActivity() {
         tvSubtotal.text = textoMonto
         tvTotal.text = textoMonto
         btnContinuar.isEnabled = lista.isNotEmpty()
-
     }
 
     fun mostrarMensajeError(error: String) {

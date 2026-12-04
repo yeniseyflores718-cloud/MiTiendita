@@ -8,10 +8,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-class clsInicioAdminPresentador(
-    private val vista: administrador,
-    private val sesion: SesionLocal
-) {
+class clsInicioAdminPresentador(private val vista: administrador, private val sesion: SesionLocal) {
     private val modeloInicioAdmin = clsInicioAdminModelo()
 
     fun cargarInicioAdmin(idUsuario: Int) {
